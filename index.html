@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>消消乐学习游戏</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Import Google font for a friendly look */
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Fredoka+One&display=swap');
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1 id="level-title">消消乐学习游戏</h1>
+        <p id="story"></p>
+      </header>
+      <div id="scoreboard">
+        <span id="level-indicator"></span>
+        <span id="score-display">得分: <span id="score">0</span></span>
+      </div>
+      <div id="board"></div>
+      <button id="next-level" style="display:none">下一关</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

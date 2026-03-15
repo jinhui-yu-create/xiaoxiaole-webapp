@@ -1,0 +1,116 @@
+/* General page styling */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans SC', sans-serif;
+  background: #fdf6e3;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#app {
+  text-align: center;
+  width: 90%;
+  max-width: 800px;
+  margin: auto;
+}
+
+header {
+  margin-bottom: 10px;
+}
+
+#level-title {
+  font-family: 'Fredoka One', cursive;
+  color: #ff6347;
+  margin: 10px 0;
+}
+
+#story {
+  font-size: 1.1rem;
+  color: #555;
+  margin: 0 0 10px 0;
+}
+
+#scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: #333;
+  padding: 0 5px;
+}
+
+#board {
+  display: grid;
+  gap: 4px;
+  margin: auto;
+  background-color: #fff;
+  padding: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+/* Tile styling */
+.tile {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  font-size: 1.3rem;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease;
+}
+
+/* Styling for the primary and secondary lines inside a tile */
+.tile .main {
+  /* Adjust font size and allow wrapping so longer pinyin words fit within the tile */
+  /* Reduce font size slightly and allow words to wrap so that long pinyin
+     expressions like zìxíngchē or huǒchēzhàn stay within the tile */
+  font-size: 0.85rem;
+  font-weight: bold;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  padding: 0 2px;
+}
+/* We no longer use a secondary line; retain styles for potential future use */
+.tile .sub {
+  font-size: 0.6rem;
+  font-weight: 600;
+  margin-top: -2px;
+  opacity: 0.9;
+  display: none;
+}
+
+.tile.selected {
+  outline: 3px solid #f6e58d;
+  transform: scale(1.05);
+}
+
+#next-level {
+  margin-top: 12px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #ffae42;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#next-level:hover {
+  background-color: #ff9a00;
+}
