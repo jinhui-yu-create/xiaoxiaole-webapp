@@ -243,12 +243,27 @@ function handleTileClick(e) {
       clearSelection();
       return;
     }
-    // Check adjacency
+    // If the second tile represents the same vocabulary (character/pinyin/english),
+    // remove both tiles immediately as a matched pair. This allows learners to
+    // click on a character and then its pinyin or English meaning to clear
+    // them, even if the tiles are not adjacent. This check happens before
+    // adjacency-based swapping.
+    if (grid[selected.row][selected.col] === grid[row][col]) {
+      // Process this pair as a match of two tiles. processMatches will
+      // handle fading, collapsing and scoring.
+      processMatches([
+        { row: selected.row, col: selected.col },
+        { row: row, col: col }
+      ]);
+      clearSelection();
+      return;
+    }
+    // Check adjacency to support traditional match-3 swapping
     const distance = Math.abs(selected.row - row) + Math.abs(selected.col - col);
     if (distance === 1) {
       // Swap values
       swapCells(selected.row, selected.col, row, col);
-      // Check for matches
+      // Check for matches (3 or more)
       const matches = findAllMatches();
       if (matches.length === 0) {
         // Invalid move, swap back
@@ -259,7 +274,7 @@ function handleTileClick(e) {
       }
       clearSelection();
     } else {
-      // Not adjacent – new selection
+      // Not adjacent and not a matching pair – start a new selection
       clearSelection();
       selectTile(tile, row, col);
     }
